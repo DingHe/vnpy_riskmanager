@@ -1,8 +1,10 @@
 """编译 vnpy_riskmanager 的 Cython 扩展。"""
 import os
-
+# Python 包构建工具
 from setuptools import setup, find_packages
+# 定义 Python C 扩展模块
 from setuptools.extension import Extension
+# Cython 编译入口
 from Cython.Build import cythonize
 
 
@@ -16,6 +18,7 @@ def get_version() -> str:
 
 
 # 定义需要编译的 Cython 扩展
+# 定义需要编译的模块
 extensions = [
     Extension(
         "vnpy_riskmanager.template",
@@ -44,19 +47,24 @@ extensions = [
 ]
 
 # Cython 编译配置
+# Cython 编译参数
 compiler_directives = {
+    # 使用 Python 3 语法规则
     "language_level": "3",              # Python 3 语法
+    # 关闭数组边界检查
     "boundscheck": False,               # 禁用边界检查（性能优化）
+    # 关闭负索引支持
     "wraparound": False,                # 禁用负索引（性能优化）
     "cdivision": True,                  # C 风格除法（不检查除零）
     "initializedcheck": False,          # 禁用初始化检查
     "embedsignature": True,             # 嵌入函数签名（便于调试）
 }
-
+# 调用 setuptools 完成扩展模块的构建
 setup(
     name="vnpy_riskmanager",
     version=get_version(),
     packages=find_packages(),
+    # 把 Cython 源代码转换为 C 代码。
     ext_modules=cythonize(
         extensions,
         compiler_directives=compiler_directives,
